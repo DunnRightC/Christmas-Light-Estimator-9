@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dunn Right Creations — Christmas Light Estimator (V10.7a)</title>
+<meta name="description" content="Instant Christmas light estimate by Dunn Right Creations (DFW).">
+<style>
+  :root{
+    --bg:#1a2336; --card:#202c45; --muted:#b7c6e9; --text:#f3f7ff;
+    --accent:#63b3ff; --accent2:#55f0aa; --border:#2f4163;
+    --gold:#ffd972; --xmas-red:#f15555; --xmas-green:#35d37a; --sparkle:#ffffffaa;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,Inter,Helvetica,Arial,sans-serif;min-height:100%}
+
+  /* subtle sparkles */
+  body::before, body::after {
+    content:""; position:fixed; inset:0; pointer-events:none; z-index:0;
+    background:
+      radial-gradient(var(--sparkle) 1px, transparent 1.5px) 0 0/ 26px 26px,
+      radial-gradient(#ffffff88 1px, transparent 1.5px) 13px 13px/ 26px 26px;
+    opacity:.18; animation:sparkleA 26s linear infinite;
+  }
+  body::after{
+    background:
+      radial-gradient(#ffffffaa 1.2px, transparent 1.6px) 0 0/ 34px 34px,
+      radial-gradient(#ffffff66 1.2px, transparent 1.6px) 17px 17px/ 34px 34px;
+    opacity:.12; animation:sparkleB 34s linear infinite reverse;
+  }
+  @keyframes sparkleA { to { transform: translateY(60px); filter:hue-rotate(8deg);} }
+  @keyframes sparkleB { to { transform: translateY(-80px); filter:hue-rotate(-8deg);} }
+
+  header{max-width:1100px;margin:0 auto;padding:20px 16px 0;position:relative;z-index:1}
+  .brand{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .brand h1{margin:0;font-size:clamp(18px,3vw,24px);color:var(--accent2)}
+  .tag{font-size:12px;color:var(--muted)}
+  .slogan{color:var(--gold);font-size:13px;margin-top:4px}
+  .lights{width:100%;height:20px;margin-top:10px;background:radial-gradient(circle at 10px 10px, var(--xmas-red) 0 4px, transparent 5px),radial-gradient(circle at 40px 10px, var(--xmas-green) 0 4px, transparent 5px),radial-gradient(circle at 70px 10px, var(--accent) 0 4px, transparent 5px);background-size:90px 20px;background-repeat:repeat-x;opacity:.95;filter:drop-shadow(0 0 10px rgba(255,255,255,.35));border-bottom:1px solid var(--border)}
+  .wrap{max-width:1100px;margin:0 auto;padding:16px;display:grid;grid-template-columns:1fr;gap:16px;position:relative;z-index:1}
+  @media(min-width:980px){.wrap{grid-template-columns:560px 1fr}}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px}
+  h2{margin:0 0 10px;font-size:clamp(18px,3.2vw,22px);color:var(--accent2)}
+  h3{margin:14px 0 8px;font-size:16px;color:var(--gold);text-transform:uppercase;letter-spacing:.08em}
+  label{display:block;font-size:14px;margin:10px 0 6px;color:#dfe9ff}
+  input,select,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid var(--border);background:#243254;color:#f3f7ff;font-size:14px}
+  textarea{min-height:110px;resize:vertical}
+  .req-star{color:#ff4d4d;font-weight:700;margin-left:4px}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .notice{background:#332600;border:1px solid #a3892f;color:var(--gold);border-radius:10px;padding:10px;font-size:13px;margin-bottom:10px}
+  .muted{color:var(--muted);font-size:12px}
+
+  /* Flush-left checkbox row */
+  .checkline{
+    display:flex; align-items:center; gap:10px;
+    margin:0; padding:0;
+  }
+  .checkline input[type="checkbox"]{ margin:0; } /* ensure truly flush */
+
+  /* Buttons with glow hover */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 16px;border-radius:12px;border:1px solid var(--border);cursor:pointer;transition:transform .06s ease, box-shadow .15s ease, filter .15s ease}
+  .btn:active{transform:translateY(1px)}
+  .btn-primary{background:var(--xmas-green);color:#062916;font-weight:800;box-shadow:0 0 0 rgba(0,0,0,0)}
+  .btn-primary:hover{filter:brightness(1.08); box-shadow:0 8px 22px rgba(53,211,122,.35), 0 0 0 3px rgba(53,211,122,.18)}
+
+  .right-sticky{position:sticky;top:12px;height:fit-content}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M5 12c3-6 11-6 14 0" stroke="#55f0aa" stroke-width="2" stroke-linecap="round"/>
+      <path d="M5 12c3 6 11 6 14 0" stroke="#63b3ff" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="7" cy="12" r="1.5" fill="#55f0aa"/><circle cx="12" cy="12" r="1.5" fill="#63b3ff"/><circle cx="17" cy="12" r="1.5" fill="#55f0aa"/>
+    </svg>
+    <div>
+      <h1>Dunn Right Creations — Christmas Light Estimator</h1>
+      <div class="tag">DFW, TX • Per-foot pricing • 12&quot; spacing</div>
+      <div class="slogan">✨ Shine Bright. Dunn Right. ✨</div>
+    </div>
+  </div>
+  <div class="lights"></div>
+</header>
+
+<div class="wrap">
+  <section class="card">
+    <h2>🎄 Project Details</h2>
+    <div class="notice">⚠️ This is just an estimate — final pricing will be confirmed after an onsite review. Attach photos for accuracy!</div>
+
+    <h3>💡 Already Have Lights?</h3>
+    <label class="checkline" for="install_only">
+      <input type="checkbox" id="install_only" aria-describedby="installRates">
+      <span>I already have lights and only need installation</span>
+    </label>
+    <p id="installRates" class="muted" style="margin-top:6px">Roofline $3.00/ft • Steep or 2-story $3.50/ft</p>
+
+    <h3>Contact <span class="req-star">*</span></h3>
+    <div class="row">
+      <div><label>Name</label><input id="name" required></div>
+      <div><label>Phone</label><input id="phone" required></div>
+    </div>
+    <div class="row">
+      <div><label>Email</label><input id="email" required></div>
+      <div><label>ZIP</label><input id="zip" required></div>
+    </div>
+    <label>Address (optional)</label><input id="address">
+
+    <h3>Photos of Your Home <span class="req-star">*</span></h3>
+    <input id="photos" type="file" multiple accept="image/*">
+    <div id="photoThumbs"></div>
+
+    <h3>Describe what you’d like lit up <span class="req-star">*</span></h3>
+    <textarea id="description" placeholder="Example: roofline, trees, walkway, wreaths, bushes..." required></textarea>
+
+    <h3>Linear Footage (optional)</h3>
+    <div class="row">
+      <div><label>Roofline (ft)</label><input id="roof_ft" type="number" value="0"></div>
+      <div><label>Ridge / 2-story (ft)</label><input id="ridge_ft" type="number" value="0"></div>
+    </div>
+  </section>
+
+  <aside class="card right-sticky">
+    <h2>🎁 Estimate Summary</h2>
+    <p>Subtotal: <b id="subtotal">$0.00</b><br>New Customer Discount: <b id="newdisc">$0.00</b><br>Promo Discount: <b id="promodisc">$0.00</b></p>
+    <h3>Total</h3><h1 id="grand" style="color:var(--gold)">$0.00</h1>
+    <button class="btn btn-primary" id="requestBtn">Request Estimate</button>
+    <div class="notice" style="margin-top:12px">✳️ This is a rough estimate. Final pricing is verified once we confirm footage, layout, and materials onsite.</div>
+  </aside>
+</div>
+
+<script>
+const pricing={roof:5.5,ridge:6.5,install_roof:3,install_ridge:3.5,newDisc:5};
+function money(v){return v.toLocaleString(undefined,{style:"currency",currency:"USD"})}
+function recalc(){
+  const roof=+document.getElementById('roof_ft').value||0;
+  const ridge=+document.getElementById('ridge_ft').value||0;
+  const install=document.getElementById('install_only').checked;
+  const subtotal=(install?(roof*pricing.install_roof+ridge*pricing.install_ridge):(roof*pricing.roof+ridge*pricing.ridge));
+  const newDisc=subtotal*(pricing.newDisc/100);
+  const grand=subtotal-newDisc;
+  document.getElementById('subtotal').textContent=money(subtotal);
+  document.getElementById('newdisc').textContent="-"+money(newDisc);
+  document.getElementById('promodisc').textContent="-$0.00";
+  document.getElementById('grand').textContent=money(grand);
+}
+document.querySelectorAll('input').forEach(e=>e.addEventListener('input',recalc));
+recalc();
+
+/* -------- Rich email builder ---------- */
+function buildEmailHTML(data){
+  const css=`
+    body{font-family:Segoe UI,Roboto,Arial,sans-serif;color:#111;margin:0}
+    .wrap{max-width:720px;margin:0 auto;padding:16px 14px}
+    .hdr{background:#0e3723;color:#d6ffe8;padding:14px 16px;border-radius:12px 12px 0 0}
+    .hdr h2{margin:0;font-size:18px}
+    .sub{font-size:12px;opacity:.9}
+    .card{border:1px solid #e4e8f0;border-top:none;border-radius:0 0 12px 12px;padding:16px}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+    .line{display:flex;justify-content:space-between;border-bottom:1px dashed #e6e6e6;padding:6px 0}
+    .gold{color:#b8860b;font-weight:700}
+    .muted{color:#5f6c85}
+    .pill{display:inline-block;background:#ffeec2;color:#7a5800;border:1px solid #ffdf8a;border-radius:999px;padding:2px 8px;font-size:12px}
+    .foot{font-size:12px;color:#5f6c85;margin-top:10px}
+  `;
+  const total = document.getElementById('grand').textContent;
+  const subtotal = document.getElementById('subtotal').textContent;
+  const newdisc = document.getElementById('newdisc').textContent;
+  const installOnly = document.getElementById('install_only').checked;
+  const installPill = installOnly ? `<span class="pill">Install-only pricing</span>` : ``;
+
+  const html=`<!doctype html><html><head><meta charset="utf-8"><style>${css}</style></head><body>
+  <div class="wrap">
+    <div class="hdr">
+      <h2>🎄 Christmas Light Estimate — Dunn Right Creations</h2>
+      <div class="sub">DFW, TX • 12" spacing • Shine Bright. Dunn Right.</div>
+    </div>
+    <div class="card">
+      ${installPill}
+      <div class="grid" style="margin-top:8px">
+        <div><b>Name:</b> ${escapeHtml(data.name)}</div>
+        <div><b>Phone:</b> ${escapeHtml(data.phone)}</div>
+        <div><b>Email:</b> ${escapeHtml(data.email)}</div>
+        <div><b>ZIP:</b> ${escapeHtml(data.zip)}</div>
+        ${data.address?`<div style="grid-column:1/-1"><b>Address:</b> ${escapeHtml(data.address)}</div>`:""}
+      </div>
+
+      <div style="margin-top:10px"><b>Project details:</b><br>
+        <div class="muted">${escapeHtml(data.desc || "(customer will describe on call)")}</div>
+      </div>
+
+      <div style="margin-top:12px">
+        <div class="line"><span>Subtotal</span><b>${subtotal}</b></div>
+        <div class="line"><span>New Customer Discount</span><b>${newdisc}</b></div>
+        <div class="line" style="border-bottom:none"><span class="gold">Final Estimated Total</span><span class="gold" style="font-size:18px">${total}</span></div>
+      </div>
+
+      <div class="foot">
+        This is a preliminary estimate — final pricing will be confirmed after the onsite visit once we verify layout, footage, and materials.
+      </div>
+    </div>
+
+    <div style="font-size:12px;margin-top:10px;color:#5f6c85">
+      Dunn Right Creations • DFW, TX • (682) 300-6825 • dunnrightcreations1@gmail.com
+    </div>
+  </div>
+  </body></html>`;
+  return html;
+}
+
+function escapeHtml(s){return String(s||"").replace(/[&<>"']/g, m=>({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]))}
+
+async function copyHtmlToClipboard(html, fallbackText){
+  try{
+    if(navigator.clipboard && window.ClipboardItem){
+      const item = new ClipboardItem({
+        "text/html": new Blob([html], {type:"text/html"}),
+        "text/plain": new Blob([fallbackText], {type:"text/plain"})
+      });
+      await navigator.clipboard.write([item]);
+      return true;
+    }
+  }catch(e){}
+  return false;
+}
+
+document.getElementById('requestBtn').onclick=async()=>{
+  const data={
+    name: document.getElementById('name').value.trim(),
+    phone: document.getElementById('phone').value.trim(),
+    email: document.getElementById('email').value.trim(),
+    zip: document.getElementById('zip').value.trim(),
+    address: document.getElementById('address').value.trim(),
+    desc: document.getElementById('description').value.trim()
+  };
+  const htmlEmail = buildEmailHTML(data);
+
+  const plainText =
+`Hello Dunn Right Creations,
+
+I'd like to request an installation estimate.
+
+Name: ${data.name}
+Phone: ${data.phone}
+Email: ${data.email}
+ZIP: ${data.zip}
+Address: ${data.address}
+
+Project details:
+${data.desc}
+
+[Your rich formatted estimate has been copied. If you don't see it below, press Ctrl/⌘+V to paste.]
+
+Thank you!`;
+
+  const copied = await copyHtmlToClipboard(htmlEmail, plainText);
+
+  // Compose stub mailto; user can paste for rich formatting
+  const subject = encodeURIComponent(`Christmas Light Estimate — ${data.name || "New Lead"}`);
+  const body = encodeURIComponent(
+`Hello Dunn Right Creations,
+
+I'd like to request an installation estimate.
+
+Name: ${data.name}
+Phone: ${data.phone}
+Email: ${data.email}
+ZIP: ${data.zip}
+Address: ${data.address}
+
+Project details:
+${data.desc}
+
+${copied ? "———\n(Formatted version copied — press Ctrl/⌘+V here to paste it)\n———" : ""}
+
+Thank you!`
+  );
+  window.location.href=`mailto:dunnrightcreations1@gmail.com?subject=${subject}&body=${body}`;
+
+  if(copied){
+    setTimeout(()=>alert("✅ A rich, colorful version of your estimate was copied. In the email compose window, press Ctrl/⌘+V to paste it."), 400);
+  }else{
+    setTimeout(()=>alert("Note: Your email app may not support pre-filled HTML. You can still send the plain text that opened."), 400);
+  }
+};
+</script>
+</body>
+</html>
